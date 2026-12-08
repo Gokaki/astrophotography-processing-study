@@ -1,85 +1,97 @@
 # Astrophotography processing study
 
-I use astronomical images to explore a practical image-processing problem: how can I reveal faint structure while keeping bright regions and stars useful to look at? This collection shows saved M42 and M77 processing experiments from December 2026.
+Compare saved M42 and M77 processing experiments, then try the composition equations on small prepared RGB arrays. I wanted to reveal faint structure while keeping bright regions, colour transitions and stars useful to look at.
 
-Open [the offline gallery](index.html) for the images and the M42 comparison. The photographs load from this directory; the gallery has no external libraries or services.
+Open [the offline gallery](index.html) to inspect the saved images. It loads the local photographs and comparison controls from this directory.
 
 ![M42 large-scale tone experiment](images/m42-large-scale-tone.png)
 
+## Compare the saved experiments
 
-## How the files work together
+For M42, move the divider between the HaRGB reference and broad-tone result. Both use the same RGB gain. Choose **Image pixels** to inspect saved pixel detail, then scroll to a region and switch between **Reference** and **Experiment** while keeping its position. **Fit width** resets the view. Inspect the core, faint extensions and transitions around stars.
 
-Follow [the implementation and data flow](docs/architecture.md) from local input through processing to the output you inspect.
+For M77, compare the full field and saved detail to examine the luminance/colour composition. Quantitative stellar and background acceptance remains pending for that experiment.
 
-## Follow a processing decision from image to equation
-
-This collection is for an astrophotographer comparing finishing alternatives, or a developer who wants to inspect the numerical composition behind a saved display. The practical question is whether a change makes faint nebulosity or galaxy structure easier to see while keeping the bright region, colour transitions and stars acceptable. The gallery is the first step; the numerical code is useful when the reader already has aligned, prepared arrays.
-
-1. Open [the offline gallery](index.html). Compare the M42 reference and large-scale-tone result at the same display gain, then inspect the bright core, faint extensions and star transitions. All images load locally.
-2. Inspect the M77 luminance/colour rendering and its detail view. The retained record still calls for quantitative stellar/background acceptance, so this remains a processing experiment.
-3. Read [the processing notes](docs/processing.md) to identify which arrays enter the composition. Prepare an NPZ with those arrays, use the CLI below with a new output path, and compare its output diagnostics with the visual result.
-
-| Saved reference | Saved alternative |
+| Reference | Alternative |
 | --- | --- |
-| ![M42 reference display at the comparison gain](images/m42-reference.png) | ![M42 large-scale RGB tone transferred onto the retained HaRGB display](images/m42-large-scale-tone.png) |
-| ![M77 luminance and colour processing experiment](images/m77-luminance-colour.png) | ![Detail of the retained M77 processing experiment](images/m77-detail.png) |
+| ![M42 reference at the comparison gain](images/m42-reference.png) | ![M42 broad RGB tone transferred onto the HaRGB display](images/m42-large-scale-tone.png) |
+| ![M77 luminance and colour experiment](images/m77-luminance-colour.png) | ![Detail of the same M77 experiment](images/m77-detail.png) |
 
-The pictures are the existing presentation copies. Their native processing records and source identities are described in [image records](docs/image-records.json); the portable CLI operates on arrays supplied by the reader.
+These are nonlinear display images. Use the [processing notes](docs/processing.md) for equations and measurements, and [image records](docs/image-records.json) for the saved files' identities. The original linear images and native scripts are retained separately.
 
-| Prepared input | Action | Output to examine |
-| --- | --- | --- |
-| Existing HaRGB display and an already filtered RGB tone difference | Run `tone` with the selected common gain | New composed display array and range diagnostics |
-| Original RGB display, reference starless display and replacement starless display | Run `screen` | New recomposed array, with saturated-reference handling recorded |
-| RGB base and a proposed colour change, when calling the numerical functions | Bound the change with one opacity shared by the RGB channels | A reduced change that respects available channel headroom |
+## Try a composition
 
-### Choices that support comparison and revision
-
-In the M42 trial, smoothing only the tone difference lets the existing HaRGB base retain its fine structure. Applying the same gain to the reference and result makes a broad brightness change less likely to obscure the comparison. The M77 equation preserves a fixed RGB screen contribution while changing the starless display; its saturation guard makes the exceptional denominator case explicit. New output paths keep one experiment from overwriting the reference used to judge it.
-
-These choices make a requested visual revision traceable to an input, equation and saved result. They do not turn nonlinear display arrays into calibrated photometric measurements. The project owner's contribution was setting those visual goals, comparing alternatives and selecting revisions; the existing contribution section below describes the implementation assistance and original acquisition context.
-
-## My work
-
-I set the visual goals, compared processing alternatives, inspected the results and asked for revisions. I used AI-assisted development to organise local Siril and PixInsight workflows and retain the processing records. In the M42 experiment I asked for different treatment of the bright and faint regions, then compared a transfer of the broad RGB tone difference onto the existing HaRGB image. The photographs and original scripts remain separate from these presentation copies.
-
-The source-derived image headers record an RC12 telescope and QHY600M camera. The examples below demonstrate my processing and workflow work with the retained material.
-
-## Experiments
-
-| Image | Processing choice | What to inspect |
-|---|---|---|
-| M42 | Transfer the broad RGB tone difference onto an existing HaRGB display, then apply a common RGB gain to the reference and result | Core brightness, faint nebulosity, colour transitions and star appearance |
-| M77 | Combine luminance and colour information, then change the starless display while retaining the RGB screen contribution | Galaxy structure, background and the transition around the bright central region |
-
-Both examples are saved display experiments. The M77 record still calls for quantitative stellar and background review. These nonlinear displays are for visual comparison; the linear source images are retained separately.
-
-## Code and checks
-
-[`src/composition.py`](src/composition.py) makes the composition equations used in the retained experiments available as NumPy functions and a small command-line tool. It accepts already aligned, already prepared display arrays. The complete native processing workflow, including star removal and Siril transformations, is described in [the processing notes](docs/processing.md).
+Use Python with NumPy installed. From the repository root:
 
 ```sh
 python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
-python src/composition.py --help
+
+# Create a small synthetic prepared input, check it, then change the common gain.
+python src/composition.py sample tone outputs/tone-input.npz
+python src/composition.py tone outputs/tone-input.npz --check-only
+python src/composition.py tone outputs/tone-input.npz outputs/tone-result.npz --gain 0.8
 ```
 
-An input NPZ for `screen` contains `base`, `reference` and `replacement`. An input NPZ for `tone` contains `base` and `difference`, where `difference` is the previously filtered large-scale RGB tone difference. Arrays have shape `(3, height, width)` and finite floating values.
+The sample has shape `(3, 32, 48)` and contains synthetic display arrays. The result NPZ contains `image` and a JSON `report` with the chosen gain, input hash, array ranges and resource estimate. Each output path must be new. Use another filename to compare a different setting.
+
+To try replacement of a starless display:
 
 ```sh
-python src/composition.py screen example.npz outputs/screen-result.npz
-python src/composition.py tone example-tone.npz outputs/tone-result.npz --gain 0.9175589038932794
+python src/composition.py sample screen outputs/screen-input.npz
+python src/composition.py screen outputs/screen-input.npz --check-only
+python src/composition.py screen outputs/screen-input.npz outputs/screen-result.npz --epsilon 1e-7
 ```
 
-The output path must be new. The tool records the output range and the saturated-reference pixels retained unchanged by the screen operation. Small deterministic tests check the RGB equation, saturation guard, common-channel gamut opacity and rejection of invalid inputs. The saved full-image native checks are documented separately from these new small-array checks.
+`screen` keeps the base pixel in all channels when a reference denominator is at most `epsilon`. The report counts those guarded pixels. Run `python src/composition.py tone --help` or `screen --help` for the relevant parameters.
 
-See [image records](docs/image-records.json) for hashes and retained processing measurements, and [contributions and tools](docs/contributions.md) for the division of work.
+### Prepare your own inputs
 
-## Files
+Align the arrays on the same pixel grid before composition. Use finite floating-point values with channel-first shape `(3, height, width)`; all required arrays must have the same shape.
 
-- `index.html`: offline comparison and image detail viewer.
+| Operation | Required NPZ arrays | Preparation |
+| --- | --- | --- |
+| `tone` | `base`, `difference` | Supply the existing display and an already filtered broad RGB tone difference |
+| `screen` | `base`, `reference`, `replacement` | Supply the original RGB display, its reference starless display and a replacement starless display |
+
+The M42 trial filtered the tone difference before composition. Prepare that difference and any starless images with your chosen processing tools, then pass the finished arrays to the CLI. The retained example gain was `0.9175589038932794`; choose a gain for your own prepared input.
+
+`--check-only` reviews required keys, shape, type, finite samples and numerical ranges before you choose an output. Missing arrays produce their names and the required inputs. Values outside `0..1` are reported and retained in the numerical result.
+
+### Choose a working-memory budget
+
+The CLI reads NPY member headers inside the NPZ before loading the arrays. It estimates full-array input buffers and float64 temporaries, with 64 MiB overhead, and compares the estimate with `--memory-limit-mib` (default: 512). For example:
+
+```sh
+python src/composition.py tone outputs/tone-input.npz --check-only --memory-limit-mib 256
+```
+
+If the estimate exceeds your budget, use a smaller prepared crop or select a budget that fits available RAM. NPZ members are decompressed into memory when read; the command uses sequential NumPy calculations. The estimate is a preflight check rather than a process memory cap. Output-space checks allow for the float64 result and NPZ overhead.
+
+## Processing choices
+
+The M42 experiment smooths the RGB tone difference while retaining the existing HaRGB base's fine structure. A common gain keeps reference and result comparable. The M77 screen equation keeps a fixed RGB screen contribution while replacing the starless display. [composition.py](src/composition.py) also exposes a common-channel bounded-opacity function for proposals that exceed the available display range.
+
+Follow [the module and data flow](docs/architecture.md) to connect these inputs, equations and outputs. Compare the numerical range with the displayed result, especially around bright regions, stars and background transitions.
+
+## Project work
+
+I set the visual goals, compared alternatives and directed revisions. I used AI-assisted development to organise Siril and PixInsight workflows and keep processing records. For M42, I asked for different treatment of bright and faint nebulosity, then compared the broad RGB tone transfer onto the existing HaRGB work. The source-derived headers record an RC12 telescope and QHY600M camera. [Contributions and tools](docs/contributions.md) describe the roles and acquisition context.
+
+## Checks and files
+
+```sh
+python -m unittest discover -s tests -v
+
+# Optional: comparison-control logic checks with Node.js.
+node --test tests/test_comparison.cjs
+```
+
+The small-array tests check the RGB equations, saturated-reference guard, shared opacity, parameter handling, input/resource errors, saved metadata and preservation of existing outputs. The Node checks exercise comparison state, shared scroll position, view reset and missing/mismatched-image messages in a small DOM test fixture. Full-image measurements from the original native trials are recorded separately in the processing notes.
+
+- `index.html` and `style.css`: local image comparison and gallery.
 - `images/`: unchanged PNG presentation copies.
-- `src/composition.py`: reusable numerical composition functions and NPZ command-line interface.
-- `tests/`: deterministic numerical and output-preservation checks.
-- `docs/`: processing explanation, image records and contribution notes.
+- `src/composition.py`: numerical functions and NPZ CLI.
+- `tests/`: equation and first-use checks.
+- `docs/`: methods, image records and contributions.
 
-The images, original application code and third-party tools retain their respective ownership. A publication licence for this collection is to be selected during the owner's review.
+The images, project code and third-party tools retain their respective ownership. The collection's publication license remains to be selected.

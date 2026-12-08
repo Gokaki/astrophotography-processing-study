@@ -10,9 +10,9 @@ The final display equation was:
 
 The reference display used the same gain, `0.9175589038932794`. This lets the gallery compare the two on a common gain. The saved native result had zero nonfinite samples and zero samples outside `[0, 1]`; the maximum absolute error against the recorded equation was `2.980232227667301e-08`.
 
-The original Siril trial also checked the actual Gaussian operation using an impulse and signed constant arrays. The measured sigma was 45.133689829567096 pixels. The large-scale operation was applied to the RGB tone difference, while the existing HaRGB base retained its own fine structure. Visual review should still examine stars and transitions.
+The original Siril trial checked the Gaussian operation with an impulse and signed constant arrays. The measured sigma was 45.133689829567096 pixels. Smoothing the RGB tone difference kept the existing HaRGB base's fine structure. Inspect the stars and transitions when comparing the displays.
 
-The portable numerical function in this collection starts with that already filtered difference. It does not perform the original native Gaussian operation or recreate the earlier starless images.
+Prepare and filter the RGB tone difference before passing it to `transfer_tone`. The function combines that difference with the existing display using the selected common gain.
 
 ## M77: change a starless display with a fixed RGB screen contribution
 
@@ -22,7 +22,7 @@ The processing work combined luminance and RGB information, explored HistogramTr
 
 The native implementation retained `B` where any channel of `1-N` was at most `1e-7`. For the saved M77 natural-HT result, the recorded saturated-reference count was zero, the maximum absolute equation error was `3.1325079863364635e-08`, and there were 46 samples below zero out of 165,318,846 component samples. The minimum was approximately `-0.00174772`; the maximum was approximately `0.99998021`. The PNG is a display rendering of that FITS result.
 
-The processing record marks quantitative stellar and background acceptance as pending. The gallery therefore presents it as a processing experiment. The equation applies to the nonlinear display arrays used in this trial.
+Quantitative stellar and background acceptance is pending. The equation applies to the nonlinear display arrays used in this trial.
 
 ## Common RGB opacity
 
@@ -30,6 +30,6 @@ An extra saturation proposal can place individual channels outside the available
 
 ## Sources and software
 
-These descriptions follow the retained M42 large-scale trial, M77 screen-recomposition trial and their delivery records dated 5 December 2026. The local portfolio preparation copied the saved previews without image changes and extracted the composition equations into a portable NumPy module. The full native jobs were not rerun during portfolio preparation.
+The M42 and M77 measurements above come from the native trials and delivery records of 5 December 2026. The gallery keeps their saved previews unchanged. The portable NumPy module contains the composition equations; its small-array checks are separate from those full-image measurements.
 
 Tools used in the original processing work include [Siril](https://siril.org/), [PixInsight](https://pixinsight.com/), Python and NumPy. PixInsight is developed by Pleiades Astrophoto and its contributors. Access to the native applications and any separately licensed processing tools is required for the corresponding native operations.

@@ -1,0 +1,42 @@
+{
+  "images": [
+    {
+      "target": "M42",
+      "variant": "DUAL_LARGE_SCALE",
+      "image": "../images/m42-large-scale-tone.png",
+      "image_sha256": "db6b896f8d08dd7c62798c8c9f83424ef3faf183107a7083ddb2dc9507f720bf",
+      "retained_fits_sha256": "fca37e980d689820477043e04f703100bd5e51d75ca753d4dab7b049ad6ec95b",
+      "display_stage": "nonlinear",
+      "equipment_from_fits_header": {
+        "telescope": "RC12",
+        "camera": "QHY600M"
+      },
+      "saved_range_check": {
+        "nonfinite": 0,
+        "below_zero": 0,
+        "above_one": 0
+      },
+      "status": "saved processing experiment; owner review",
+      "native_processing_date": "2026-12-05"
+    },
+    {
+      "target": "M77",
+      "variant": "NATURAL_HT",
+      "image": "../images/m77-luminance-colour.png",
+      "image_sha256": "5fc9a3ad54a119b9aabdc9c72eaddf421a1e9addd50ae846d5acf741ef5c9a36",
+      "retained_fits_sha256": "fa55711898f1b484eaa99e8c045c2fc9a7ff6eb7825b43c4e50e11ce0fa32d67",
+      "display_stage": "nonlinear",
+      "equipment_from_fits_header": {
+        "telescope": "RC12",
+        "camera": "QHY600M"
+      },
+      "saved_range_check": {
+        "nonfinite": 0,
+        "below_zero": 46,
+        "above_one": 0
+      },
+      "status": "saved processing experiment; owner review",
+      "native_processing_date": "2026-12-05"
+    }
+  ]
+}

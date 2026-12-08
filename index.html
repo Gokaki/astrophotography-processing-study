@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Astrophotography processing study</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Image processing · December 2026</p>
+    <h1>Bright cores, faint structure.</h1>
+    <p class="intro">I set processing goals, compared alternatives and used AI-assisted local workflows to work with astronomical images. These saved experiments show how the choices affect M42 and M77.</p>
+    <nav aria-label="Project documents"><a href="README.md">Project notes</a><a href="docs/processing.md">Processing equations</a><a href="docs/contributions.md">My contribution</a><a href="src/composition.py">Numerical code</a></nav>
+  </header>
+
+  <section aria-labelledby="m42-title">
+    <div class="section-title"><p class="eyebrow">M42 · Orion Nebula</p><h2 id="m42-title">Transfer a broad tone change.</h2></div>
+    <p>The reference and experiment use the same RGB gain. The experiment transfers a smoothed RGB tone difference onto the existing HaRGB display. Move the divider to compare the bright core, nebulosity and stars.</p>
+    <div class="comparison" id="comparison">
+      <img src="images/m42-reference.png" alt="M42 existing HaRGB reference at the common display gain" width="1571" height="1040">
+      <img class="overlay" id="m42-result" src="images/m42-large-scale-tone.png" alt="M42 result with the large-scale RGB tone difference transferred" width="1571" height="1040">
+      <span class="divider" id="divider" aria-hidden="true"></span>
+      <span class="image-label left">Tone-transfer experiment</span><span class="image-label right">Reference</span>
+    </div>
+    <label class="range-label" for="m42-divider">Compare M42 images <output id="divider-value">50%</output></label>
+    <input id="m42-divider" type="range" min="0" max="100" value="50" aria-label="Percentage of tone-transfer image shown">
+    <p class="caption">Nonlinear display experiment. The original image arrays are retained separately. RC12 / QHY600M acquisition metadata is recorded in the source-derived FITS products.</p>
+    <div class="image-links"><a href="images/m42-reference.png">Open reference image</a><a href="images/m42-large-scale-tone.png">Open experiment image</a></div>
+  </section>
+
+  <section aria-labelledby="m77-title">
+    <div class="section-title"><p class="eyebrow">M77 · Cetus A</p><h2 id="m77-title">Use luminance without losing the colour decision.</h2></div>
+    <p>The local workflow combined luminance and RGB information, explored display alternatives and recomposed a starless display with the original RGB screen contribution. Quantitative stellar and background review remains part of this experiment.</p>
+    <div class="galaxy-grid"><figure><a href="images/m77-luminance-colour.png"><img src="images/m77-luminance-colour.png" alt="Wide M77 luminance and colour composition" loading="lazy"></a><figcaption>Full field</figcaption></figure><figure><a href="images/m77-detail.png"><img src="images/m77-detail.png" alt="Closer view of M77 in the saved display experiment" loading="lazy"></a><figcaption>Saved detail view</figcaption></figure></div>
+    <p class="caption">HistogramTransformation display. The full field and saved detail come from the same processing experiment.</p>
+  </section>
+
+  <section class="working-notes" aria-labelledby="decisions-title">
+    <h2 id="decisions-title">What I wanted to learn</h2>
+    <p>The visual request was specific: make the faint structures easier to see while keeping the bright parts and stars convincing. I compared the alternatives, asked which component an operation changed, and retained both reference and result for review.</p>
+    <p>The numerical code exposes the composition equations on small arrays. The original image-processing work used installed Siril and PixInsight tools.</p>
+    <a href="docs/image-records.json">Image hashes and retained measurements</a>
+  </section>
+  <footer>Local portfolio review · Images and source records retained · <a href="docs/contributions.md">Contributions and tools</a></footer>
+</main>
+<script>
+'use strict';
+const slider = document.getElementById('m42-divider');
+function updateComparison() {
+  const percentage = Number(slider.value);
+  document.getElementById('m42-result').style.clipPath = `inset(0 ${100-percentage}% 0 0)`;
+  document.getElementById('divider').style.left = `${percentage}%`;
+  document.getElementById('divider-value').value = `${percentage}%`;
+}
+slider.addEventListener('input', updateComparison);
+updateComparison();
+</script>
+</body>
+</html>

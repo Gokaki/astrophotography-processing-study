@@ -75,7 +75,7 @@ Follow [the module and data flow](docs/architecture.md) to connect these inputs,
 
 ## Project work
 
-I set the visual goals, compared alternatives and directed revisions. I used AI-assisted development to organise Siril and PixInsight workflows and keep processing records. For M42, I asked for different treatment of bright and faint nebulosity, then compared the broad RGB tone transfer onto the existing HaRGB work. The source-derived headers record an RC12 telescope and QHY600M camera. [Contributions and tools](docs/contributions.md) describe the roles and acquisition context.
+I set the image-processing goals, designed the processing and image-comparison workflow, compared alternatives and directed revisions. AI helped me write and check scripts, carry out repeatable steps in Siril and PixInsight, and keep processing records. For M42, I asked for different treatment of bright and faint nebulosity, then compared the broad RGB tone transfer onto the existing HaRGB work. The source-derived headers record an RC12 telescope and QHY600M camera. [Contributions and tools](docs/contributions.md) describe the roles and acquisition context.
 
 ## Checks and files
 

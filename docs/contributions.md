@@ -1,8 +1,8 @@
 # Contributions
 
-The project owner defined the desired appearance, asked for alternatives, reviewed comparisons and directed revisions. This included the M42 request to handle bright and faint nebulosity separately while preserving the existing HaRGB work.
+I defined the processing goals and the workflow for applying and comparing changes, including the image-comparison interaction in the gallery. I chose alternatives, reviewed the results and directed revisions. For M42, I asked for separate treatment of bright and faint nebulosity while preserving the existing HaRGB work.
 
-AI assistants implemented and revised the scripts, ran the installed local tools and collected numerical diagnostics under that direction. AI assistance also helped organise the scripts and gallery.
+AI helped me write and check scripts, run repeatable operations in the installed tools, collect numerical diagnostics and organise the gallery. I used those outputs to decide the next processing changes.
 
 The source-derived image headers record an RC12 telescope and QHY600M camera.
 

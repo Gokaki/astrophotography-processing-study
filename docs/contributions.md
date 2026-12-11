@@ -10,7 +10,7 @@ AI helped me write and check scripts, run repeatable operations in the installed
 
 The source-derived image headers record an RC12 telescope and QHY600M camera.
 
-The separate [AstroFlow repository](https://github.com/Gokaki/astroflow-local-workbench) contains the local workflow software and historical interface. This collection provides the saved images, composition equations and checks used to inspect the processing decisions.
+The [AstroFlow repository](https://github.com/Gokaki/astroflow-local-workbench) contains the workflow software and historical interface from the same photographic project. This collection shares selected images, composition equations and checks for reviewing the processing choices.
 
 <a id="japanese"></a>
 
@@ -22,7 +22,7 @@ AIには、スクリプトの作成と確認、インストール済みツール
 
 元データに由来する画像ヘッダーには、RC12望遠鏡とQHY600Mカメラが記録されています。
 
-別の [AstroFlowリポジトリ](https://github.com/Gokaki/astroflow-local-workbench)には、ローカルで使うワークフロー用ソフトウェアと過去のインタフェースがあります。この資料には、処理上の判断を検討するための保存画像、合成式、検査を収めています。
+[AstroFlowリポジトリ](https://github.com/Gokaki/astroflow-local-workbench#japanese)には、同じ天体写真プロジェクトの処理ソフトウェアと過去の操作画面を収録しています。この資料では、処理上の選択を確認するために選んだ画像、合成式、検査を公開しています。
 
 <a id="chinese"></a>
 
@@ -34,4 +34,4 @@ AI协助我编写和检查脚本、在已安装工具中执行可重复的操作
 
 源数据所对应的图像头信息记录了RC12望远镜和QHY600M相机。
 
-独立的 [AstroFlow仓库](https://github.com/Gokaki/astroflow-local-workbench)包含本地工作流程软件和历史界面。本资料提供已保存图像、合成公式和检查，用于查看处理决策。
+[AstroFlow仓库](https://github.com/Gokaki/astroflow-local-workbench#chinese)包含同一天体摄影项目的流程软件和历史界面。本资料分享选出的图像、合成公式和检查，用来审看处理选择。

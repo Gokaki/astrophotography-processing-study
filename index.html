@@ -8,6 +8,8 @@
 </head>
 <body>
 <main>
+  <nav aria-label="Languages"><a href="#english">English</a><a href="#japanese">日本語</a><a href="#chinese">中文</a></nav>
+  <a id="english"></a>
   <header>
     <p class="eyebrow">Image processing · December 2026</p>
     <h1>Bright cores, faint structure.</h1>
@@ -35,7 +37,7 @@
     <label class="range-label" for="m42-divider">Compare M42 images <output id="divider-value">50%</output></label>
     <input id="m42-divider" type="range" min="0" max="100" value="50" aria-label="Percentage of tone-transfer image shown">
     <p id="comparison-status" class="caption" role="status">Loading the local comparison images.</p>
-    <p class="caption">Use the arrow keys on the divider slider, or focus the image area and scroll in image-pixel view. Both views keep the same position. These are saved nonlinear displays; source-derived FITS products record RC12 / QHY600M acquisition metadata.</p>
+    <p class="caption">The divider percentage refers to the full image width. Fit width and Image pixels reset the scroll position. Use the arrow keys on the divider slider, or focus the image area and scroll in image-pixel view. Both views keep the same position. These are saved nonlinear displays; source-derived FITS products record RC12 / QHY600M acquisition metadata.</p>
     <div class="image-links"><a href="images/m42-reference.png">Open reference image</a><a href="images/m42-large-scale-tone.png">Open experiment image</a></div>
   </section>
 
@@ -51,6 +53,52 @@
     <p>The visual request was specific: make the faint structures easier to see while keeping the bright parts and stars convincing. I compared the alternatives, asked which component an operation changed, and retained both reference and result for review.</p>
     <p>Try the composition equations with a <a href="README.md#try-a-composition">small synthetic input</a>, then check your own prepared arrays and change the gain or reference guard. The saved image experiments used Siril and PixInsight.</p>
     <a href="docs/image-records.json">Image hashes and retained measurements</a>
+  </section>
+
+  <section id="japanese" lang="ja" class="working-notes" aria-labelledby="japanese-title">
+    <p class="eyebrow">画像処理 · 2026年12月</p>
+    <h2 id="japanese-title">明るい中心部と淡い構造</h2>
+    <p>M42の広いスケールの階調変更と、M77の輝度・色情報の合成を比較します。中心部、淡い構造、星を確認し、準備済みの小さな配列で合成式を試してください。</p>
+    <nav aria-label="日本語の説明"><a href="README.md#japanese">プロジェクトの説明</a><a href="docs/processing.md#japanese">処理の式</a><a href="docs/contributions.md#japanese">私の担当</a><a href="src/composition.py">数値計算のコード</a><a href="#m42-title">上の比較画面へ</a></nav>
+    <h3>M42 · オリオン大星雲：広いスケールの階調を変える</h3>
+    <p>上の2枚は同じRGBゲインを使っています。仕切りを動かして階調の変化を比較し、画像ピクセル表示に切り替えて、同じ位置の中心部や星を確認できます。画面の英語ボタンは次の操作に対応します。</p>
+    <ul>
+      <li><strong>Fit width</strong>：利用できる幅に合わせて表示し、スクロール位置をリセットします。</li>
+      <li><strong>Image pixels</strong>：画像の1ピクセルをCSSの1ピクセルで表示し、スクロール位置をリセットします。画像領域にフォーカスしてスクロールできます。</li>
+      <li><strong>Reference</strong>：共通ゲインの既存HaRGB基準画像を表示します。</li>
+      <li><strong>50/50 split</strong>：画像全体の幅を基準に、基準画像と階調変更の実験画像を半分ずつ表示します。</li>
+      <li><strong>Experiment</strong>：大きなスケールのRGB階調差分を適用した実験画像を表示します。</li>
+    </ul>
+    <p>スライダーは実験画像を表示する割合です。矢印キーでも動かせます。画像ピクセル表示では、基準画像と実験画像を切り替えても同じ位置を保ちます。読み込み中の表示はローカル画像の読み込みを示します。</p>
+    <p>これは保存済みの非線形表示画像です。元データに由来するFITSにはRC12 / QHY600Mの撮影メタデータがあります。<a href="images/m42-reference.png">基準画像を開く</a>、<a href="images/m42-large-scale-tone.png">実験画像を開く</a>こともできます。</p>
+    <h3>M77 · Cetus A：輝度と色を合成する</h3>
+    <p>輝度とRGB情報を組み合わせ、元のRGBスクリーン合成成分を保って星なし表示画像を置き換えました。星と背景の定量的な評価は未完了です。<a href="images/m77-luminance-colour.png">全体像</a>と<a href="images/m77-detail.png">保存済みの拡大部分</a>は、同じ処理実験をHistogramTransformationで表示したものです。</p>
+    <h3>何を確かめたかったか</h3>
+    <p>明るい部分と星の見え方を保ちながら、淡い構造を見やすくしたいと考えました。候補を比較し、操作がどの成分を変えるのかを確認し、基準と結果の両方を残しました。</p>
+    <p><a href="README.md#japanese">人工的に作った小さな入力配列の手順</a>で式を試し、自分で準備した配列を確認して、ゲインや参照値の保護条件を変えてください。保存画像の実験にはSirilとPixInsightを使いました。<a href="docs/image-records.json">画像のハッシュと保存測定値</a>、<a href="docs/contributions.md#japanese">担当とツール</a>も参照できます。</p>
+  </section>
+
+  <section id="chinese" lang="zh" class="working-notes" aria-labelledby="chinese-title">
+    <p class="eyebrow">图像处理 · 2026年12月</p>
+    <h2 id="chinese-title">明亮核心与暗淡结构</h2>
+    <p>比较M42的大尺度色调调整与M77的亮度、色彩合成实验。检查核心、暗淡结构与星点，再用准备好的小数组尝试合成公式。</p>
+    <nav aria-label="中文说明"><a href="README.md#chinese">项目说明</a><a href="docs/processing.md#chinese">处理公式</a><a href="docs/contributions.md#chinese">我的贡献</a><a href="src/composition.py">数值计算代码</a><a href="#m42-title">返回上方比较画面</a></nav>
+    <h3>M42 · 猎户座大星云：应用大尺度色调调整</h3>
+    <p>上方两张图采用相同RGB增益。移动分隔线比较色调变化，再切换到图像像素模式，在同一位置查看核心和星点。画面中的英文按钮对应以下操作。</p>
+    <ul>
+      <li><strong>Fit width</strong>：按可用宽度显示，并重置滚动位置。</li>
+      <li><strong>Image pixels</strong>：一个图像像素对应一个CSS像素，并重置滚动位置。将焦点放到图像区域后可以滚动查看。</li>
+      <li><strong>Reference</strong>：显示采用共同增益的已有HaRGB参考图。</li>
+      <li><strong>50/50 split</strong>：按整张图像的宽度，将参考图和色调调整实验图各显示一半。</li>
+      <li><strong>Experiment</strong>：显示应用大尺度RGB色调差分后的实验图。</li>
+    </ul>
+    <p>滑块表示实验图所占的显示比例，也可用方向键移动。在图像像素模式中切换参考图与实验图，会保留同一查看位置。加载中的提示表示正在读取本地图片。</p>
+    <p>这些是保存的非线性显示图像。源数据所对应的FITS记录了RC12 / QHY600M采集信息。也可直接<a href="images/m42-reference.png">打开参考图</a>或<a href="images/m42-large-scale-tone.png">打开实验图</a>。</p>
+    <h3>M77 · Cetus A：合成亮度与色彩</h3>
+    <p>处理结合亮度和RGB信息，再保持原RGB滤色合成分量，替换无星显示图像。星点与背景的量化验收仍待完成。<a href="images/m77-luminance-colour.png">全视场图</a>与<a href="images/m77-detail.png">保存的细节图</a>来自同一处理实验，采用HistogramTransformation显示。</p>
+    <h3>我想了解什么</h3>
+    <p>我希望保留明亮区域与星点的观感，同时让暗淡结构更易看清。我比较了处理方案，询问操作改变了哪个分量，并保留参考图与结果供回看。</p>
+    <p>按<a href="README.md#chinese">小型合成输入的步骤</a>尝试公式，再检查自己准备的数组，改变增益或参考值保护条件。保存的图像实验使用了Siril和PixInsight。另见<a href="docs/image-records.json">图像哈希与保留测量值</a>及<a href="docs/contributions.md#chinese">贡献与工具</a>。</p>
   </section>
   <footer>Astrophotography processing study · <a href="docs/contributions.md">Contributions and tools</a></footer>
 </main>

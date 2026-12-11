@@ -4,9 +4,11 @@
 
 <a id="english"></a>
 
-Compare saved astrophotography processing experiments for M42 and M77, then try the composition equations on small prepared RGB arrays. I wanted to reveal faint structure while keeping bright regions, colour transitions and stars useful to look at.
+I want to bring out faint structure and colour in telescope images while keeping bright regions and stars readable. My local automated processing workflow connects calibration, frame selection, alignment and grouped stacking with multi-band composition, colour calibration, stretching and image review. This repository shares selected pictures, comparisons and composition equations from that work. The related [AstroFlow workbench](https://github.com/Gokaki/astroflow-local-workbench) contains the workflow software and interface work from the same photographic project.
 
-Open [the offline gallery](index.html) to inspect the saved images. It loads the local photographs and comparison controls from this directory.
+I choose the appearance and quality requirements, compare alternatives and direct revisions. For example, I check how a change reveals faint nebulosity while affecting bright cores, stars and transitions in the background. AI helps me research processing methods, write and check scripts, use Siril and PixInsight for repeated steps, and keep the results and processing records.
+
+Open [the offline gallery](index.html) to compare the saved nonlinear display images, or try the selected composition equations on small prepared RGB arrays with the Python CLI below. The examples provide pictures and numerical operations to inspect; the broader local workflow and its operating requirements are described in AstroFlow.
 
 This processing study has been ongoing since April 2026. I also work with friends on remote observatories in Ningxia (since April 2024) and Yunnan (since November 2025), contributing to observing-target discussions, equipment operation and data management. The image records below identify the saved processing examples.
 
@@ -81,7 +83,7 @@ Follow [the module and data flow](docs/architecture.md) to connect these inputs,
 
 ## Project work
 
-I set the image-processing goals, designed the processing and image-comparison workflow, compared alternatives and directed revisions. AI helped me write and check scripts, use Siril and PixInsight for repeatable image processing steps, and keep processing records. For M42, I asked for different treatment of bright and faint nebulosity, then compared the broad RGB tone transfer onto the existing HaRGB image, which combines Hα data with RGB. The source-derived headers record an RC12 telescope and QHY600M camera. [Contributions and tools](docs/contributions.md) describe the roles and acquisition context.
+For M42, I asked for different treatment of bright and faint nebulosity, then compared the broad RGB tone transfer onto the existing HaRGB image, which combines Hα data with RGB. The source-derived headers record an RC12 telescope and QHY600M camera. [Contributions and tools](docs/contributions.md) describe the roles and acquisition context.
 
 ## Checks and files
 
@@ -106,9 +108,11 @@ The images, project code and third-party tools retain their respective ownership
 
 ## 日本語
 
-保存済みの天体写真M42とM77の処理実験を比較し、準備済みの小さなRGB配列で合成式を試せます。明部、色の移り変わり、星の見え方を保ちながら、淡い構造を引き出したいと考えました。
+望遠鏡の撮影画像で、明るい領域や星の見え方を保ちながら、淡い構造や色を引き出したいと考えています。ローカルの自動処理ワークフローでは、キャリブレーション、選別、位置合わせ、グループごとのスタッキングから、複数の波長帯の画像の合成、色較正、ストレッチ、画像の確認までをつないでいます。このリポジトリでは、その作業から選んだ画像、比較、合成式を公開しています。同じ天体写真プロジェクトの処理ソフトウェアと操作画面の開発は、関連する[AstroFlowワークベンチ](https://github.com/Gokaki/astroflow-local-workbench#japanese)に収録しています。
 
-[オフラインギャラリー](index.html)を開くと、保存済みの画像を確認できます。このディレクトリのローカル写真と比較操作を読み込みます。
+私は見せ方と品質の条件を定め、処理案を比較して修正を指示します。例えば、淡い星雲の構造を見えるようにした変更が、明るい中心部、星、背景の移り変わりにどう影響するかを確認します。AIは処理手法の調査、スクリプトの作成・確認、SirilやPixInsightを使う反復作業、結果と処理記録の整理に活用しています。
+
+[オフラインギャラリー](index.html)で保存済みの非線形表示画像を比較できます。また、下記のPython CLIで、準備済みの小さなRGB配列を使って合成式を試せます。これらは画像と数値処理を確かめるために選んだ例です。より広いローカル処理の流れと必要な環境はAstroFlowで説明しています。
 
 この画像処理の検討は2026年4月から続けています。また、友人と寧夏（2024年4月から）および雲南（2025年11月から）の遠隔天文台に取り組み、観測対象の検討、機器の操作、データ管理に携わっています。以下の画像記録で、保存した処理例を特定できます。
 
@@ -183,7 +187,7 @@ M42の実験では、RGBの階調差分を平滑化し、既存のHaRGB画像の
 
 ### プロジェクトでの作業
 
-私は画像処理の目標を定め、処理と画像比較の手順を設計し、候補を比較して修正の方向を決めました。AIには、スクリプトの作成と確認、天体写真の処理ソフトSirilとPixInsightでの繰り返し操作、処理記録の整理を手伝ってもらいました。M42では、明るい領域と淡い領域を別々に扱うよう求め、広いスケールのRGB階調を、Hαの情報を加えた既存のHaRGB画像に適用した結果を比較しました。元データに由来するヘッダーには、RC12望遠鏡とQHY600Mカメラが記録されています。[担当とツール](docs/contributions.md#japanese)には、役割と撮影の背景を記載しています。
+M42では、明るい領域と淡い領域を別々に扱うよう求め、広いスケールのRGB階調を、Hαの情報を加えた既存のHaRGB画像に適用した結果を比較しました。元データに由来するヘッダーには、RC12望遠鏡とQHY600Mカメラが記録されています。[担当とツール](docs/contributions.md#japanese)には、役割と撮影の背景を記載しています。
 
 ### 検査とファイル
 
@@ -208,9 +212,11 @@ node --test tests/test_comparison.cjs
 
 ## 中文
 
-比较已保存的M42和M77天体照片处理实验，再用准备好的小型RGB数组尝试合成公式。我希望在保留明亮区域、色彩过渡和星点观感的同时，呈现暗淡结构。
+我希望在望远镜拍摄的图像中呈现淡弱结构与色彩，同时保留明亮区域和星点的可读性。本地自动化处理流程把校准、选片、配准和分组叠加，与多波段合成、颜色校准、拉伸及图像检查接起来。本仓库分享从这项工作中选出的照片、对照与合成公式。同一天体摄影项目的流程软件和操作界面工作见相关[AstroFlow工作台](https://github.com/Gokaki/astroflow-local-workbench#chinese)。
 
-打开[离线图库](index.html)，查看已保存图像。它从本目录加载本地照片和比较控件。
+我确定外观和质量要求，比较方案并提出修改。例如，我会检查一种处理在显现淡弱星云时，怎样影响明亮核心、星点和背景过渡。AI帮助我调查处理方法、编写和检查脚本、使用Siril和PixInsight执行重复步骤，并整理结果与处理记录。
+
+打开[离线图库](index.html)可比较保存的非线性显示图像，也可用下方Python命令行，在准备好的小型RGB数组上尝试选定的合成公式。这些例子供读者检查图像和数值运算；更完整的本地流程及运行条件见AstroFlow。
 
 这项处理研究自2026年4月持续至今。我还与朋友共同参与宁夏（自2024年4月）和云南（自2025年11月）的远程天文台工作，参与观测目标讨论、设备操作和数据管理。下方的图像记录标明了已保存的处理样例。
 
@@ -285,7 +291,7 @@ M42实验平滑RGB色调差分，同时保留已有HaRGB底图的细节结构。
 
 ### 项目工作
 
-我确定图像处理目标，设计处理和图像比较流程，比较方案并确定修改方向。AI协助我编写和检查脚本，在天体照片处理软件Siril和PixInsight中执行可重复步骤，以及保留处理记录。对于M42，我要求分别处理明亮和暗淡的星云区域，再比较将大尺度RGB色调应用到已有HaRGB图像上的结果；HaRGB结合了Hα与RGB数据。源数据所对应的头信息记录了RC12望远镜和QHY600M相机。[贡献与工具](docs/contributions.md#chinese)说明了角色和采集背景。
+对于M42，我要求分别处理明亮和暗淡的星云区域，再比较将大尺度RGB色调应用到已有HaRGB图像上的结果；HaRGB结合了Hα与RGB数据。源数据所对应的头信息记录了RC12望远镜和QHY600M相机。[贡献与工具](docs/contributions.md#chinese)说明了角色和采集背景。
 
 ### 检查与文件
 
